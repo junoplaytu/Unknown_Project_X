@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cfkorwscqotfw" path="res://Scripts/PlayerRelated/projectiles/lemon_stage_one.gd" id="1_qeruc"]
 [ext_resource type="Texture2D" uid="uid://cf7q8nq5o3pvr" path="res://Sprites/Projectiles/LemonBulletAllStages/x_buster_level_1.png" id="2_42qgs"]
+[ext_resource type="AudioStream" uid="uid://dpfkorxojmit5" path="res://Sounds/01 - MMX - X Regular Shot.wav" id="3_42qgs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ch5qr"]
 atlas = ExtResource("2_42qgs")
@@ -60,5 +61,8 @@ frame_progress = 0.68081594
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=713600432]
 position = Vector2(3.5, 0)
 shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="x_shot" type="AudioStreamPlayer2D" parent="." unique_id=281218709]
+stream = ExtResource("3_42qgs")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

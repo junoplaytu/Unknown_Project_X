@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bkv160o0y4se"
+path="res://.godot/imported/08 - MMX - X Jump.wav-c492c69ce3b7a4b9038f83b3802ea4b0.sample"
+
+[deps]
+
+source_file="res://Sounds/08 - MMX - X Jump.wav"
+dest_files=["res://.godot/imported/08 - MMX - X Jump.wav-c492c69ce3b7a4b9038f83b3802ea4b0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -10,7 +10,7 @@ func init(_plr, _sh, _an):
 	an=_an
 func enter():
 	pass
-func update():
+func update(delta):
 	pass
 func exit():
 	pass

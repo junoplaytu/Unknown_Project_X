@@ -21,6 +21,14 @@ var positions : Dictionary
 func start():
 	isready=true
 	plr = get_parent()
+	positions = {
+	"IDLE" = Vector2(13.0, 1.0),
+	"RUN" = Vector2(20, -1.0),
+	"JUMP" = Vector2(21, 0.0),
+	"FALL" = Vector2(21, 0.0),
+	"WALLSLIDE" = Vector2(-19.0, 0.0),
+	"DASH" = Vector2(27.0, 6.0),
+	}
 
 
 func _process(_delta: float) -> void:
@@ -32,16 +40,9 @@ func _process(_delta: float) -> void:
 			combat()
 
 func updatebusterpos():
-	positions = {
-	"IDLE" = Vector2((13.0*plr.lastdirection), 1.0),
-	"RUN" = Vector2((20*plr.lastdirection), -1.0),
-	"JUMP" = Vector2((21*plr.lastdirection), 0.0),
-	"FALL" = Vector2((21*plr.lastdirection), 0.0),
-	"WALLSLIDE" = Vector2((-19.0*plr.lastdirection), 0.0),
-	"DASH" = Vector2((27.0*plr.lastdirection), 6.0),
-	}
 	if positions.has(plr.cstat):
 		busterpos.position = positions[plr.cstat]
+		busterpos.position.x *= plr.lastdirection
 
 #COMBAT FROM HERE
 func combat():
@@ -56,6 +57,7 @@ func combat():
 		holdshoot+=0.1
 	if Input.is_action_just_released("shoot") and holdshoot>5.0:
 		plr.isshooting=true
+		plr.playsfx("x_chargedshot")
 		timer.start(1.0)
 		var a = bulthree.instantiate()
 		var b = bulthreeintro.instantiate()

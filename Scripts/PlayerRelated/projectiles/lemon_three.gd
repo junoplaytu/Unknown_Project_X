@@ -8,7 +8,12 @@ var dmg=10
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	anim.play("default")
-	anim.flip_h = 0 > GlobalVariables.playerGlobal.lastdirection
+	if GlobalVariables.playerGlobal.cstat=="WALLSLIDE":
+		anim.flip_h = 0 > -GlobalVariables.playerGlobal.lastdirection
+		dir = -GlobalVariables.playerGlobal.lastdirection
+	else:
+		anim.flip_h = 0 > GlobalVariables.playerGlobal.lastdirection
+		dir = GlobalVariables.playerGlobal.lastdirection
 	createpars()
 	beready()
 	await anim.animation_looped

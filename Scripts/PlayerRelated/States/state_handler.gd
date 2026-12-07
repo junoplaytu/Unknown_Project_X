@@ -18,11 +18,11 @@ func start():
 	current_state = states["ARRIVAL"]
 	current_state.enter()
 
-func _process(_delta):
+func _physics_process(delta: float) -> void:
 	if current_state != null and !GlobalVariables.isCutscene:
-		current_state.update()
+		current_state.update(delta)
 	elif current_state==states["ARRIVAL"] and GlobalVariables.isCutscene:
-		current_state.update()
+		current_state.update(delta)
 
 func changestate(newstate:StringName):
 	if !states.has(newstate):

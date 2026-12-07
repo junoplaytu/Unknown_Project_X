@@ -5,9 +5,9 @@ func enter():
 	an.play("WALLSLIDE")
 	#an.flip_h = !an.flip_h
 
-func update():
-	plr.applygrav(0.3)
-	plr.set_horizontal_speed()
+func update(_d):
+	plr.applygrav(0.1, _d)
+	plr.set_horizontal_speed(_d)
 	if !plr.is_on_wall() and !plr.is_on_floor():
 		sh.changestate("FALL")
 		return

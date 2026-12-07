@@ -18,6 +18,9 @@
 [ext_resource type="PackedScene" uid="uid://cxs5lfusw1phs" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_intro.tscn" id="13_oq23p"]
 [ext_resource type="PackedScene" uid="uid://c8m525c3es7d4" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_three.tscn" id="14_3vgur"]
 [ext_resource type="PackedScene" uid="uid://cwnfapyld0jke" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_three_intro.tscn" id="15_uljwb"]
+[ext_resource type="AudioStream" uid="uid://bkv160o0y4se" path="res://Sounds/08 - MMX - X Jump.wav" id="20_0857o"]
+[ext_resource type="AudioStream" uid="uid://ck0fijyvyimgm" path="res://Sounds/02 - MMX - X Charge Shot.wav" id="21_wq64e"]
+[ext_resource type="AudioStream" uid="uid://bcp8hey5scd4g" path="res://Sounds/07 - MMX - X Dash.wav" id="22_ky3aj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(20, 34)
@@ -82,5 +85,16 @@ shootframes = ExtResource("4_p3vbw")
 texture_filter = 1
 sprite_frames = ExtResource("2_tssk5")
 animation = &"IDLE"
+
+[node name="SFX" type="Node2D" parent="." unique_id=659806199]
+
+[node name="x_jump" type="AudioStreamPlayer2D" parent="SFX" unique_id=2007596044]
+stream = ExtResource("20_0857o")
+
+[node name="x_chargedshot" type="AudioStreamPlayer2D" parent="SFX" unique_id=1485402823]
+stream = ExtResource("21_wq64e")
+
+[node name="x_dash" type="AudioStreamPlayer2D" parent="SFX" unique_id=1812142585]
+stream = ExtResource("22_ky3aj")
 
 [connection signal="timeout" from="CombatHandler/bors" to="CombatHandler" method="_on_bors_timeout"]

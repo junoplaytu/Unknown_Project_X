@@ -17,9 +17,9 @@ func enter():
 	plr.ch.start()
 	sh.changestate("IDLE")
 	
-func update():
+func update(_d):
 	if plr.is_on_floor() and GlobalVariables.canArrive == false:
 		GlobalVariables.canArrive=true
 		print(GlobalVariables.canArrive)
 	if GlobalVariables.countdown>3:
-		plr.applygrav(1.0)
+		plr.applygrav(1.0, _d)

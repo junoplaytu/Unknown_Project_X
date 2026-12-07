@@ -5,14 +5,16 @@ var cstat:String
 
 @onready var sh = $StateHandler
 @onready var ch = $CombatHandler
+@onready var sfx = $SFX
 var movespeed = 110.0
-var jumpforce = -240.0
-var gravforce = 60.0
-const maxfallspd = 200.0
+var jumpforce = -250.0
+var gravforce = 600.0
+const maxfallspd = 350.0
 var bonusspeed = 0.0
 var direction = 0
 var lastdirection = 1
 var isshooting:=false
+var sounds = {}
 
 #debugging
 var debuglogs = true
@@ -20,6 +22,8 @@ var debuglogs = true
 func _ready() -> void:
 	GlobalVariables.playerGlobal=self
 	sh.start()
+	for i in sfx.get_children():
+		sounds[i.name] = i
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -39,22 +43,22 @@ func get_direction():
 		lastdirection = 1
 	return direction
 
-func set_horizontal_speed():
+func set_horizontal_speed(_arg1):
 	velocity.x = (movespeed + bonusspeed) * direction
 
-func force_horizontal_speed():
+func force_horizontal_speed(_arg1):
 	velocity.x = (movespeed + bonusspeed) * lastdirection
 
-func set_vertical_speed():
-	if velocity.y <= jumpforce:
-		velocity.y = jumpforce
-	else:
-		velocity.y+=jumpforce * 0.5
+func set_vertical_speed(_arg1):
+	velocity.y+=jumpforce 
 
-func applygrav(arg1:float):
+func applygrav(arg1:float, arg2):
 	if velocity.y>=maxfallspd and sh.current_state!=sh.states["WALLSLIDE"]:
 		velocity.y=(maxfallspd*arg1)
-	elif velocity.y>=maxfallspd*arg1 and sh.current_state==sh.states["WALLSLIDE"]:
+	elif sh.current_state==sh.states["WALLSLIDE"]:
 		velocity.y=gravforce*arg1
 	else:
-		velocity.y+=gravforce*arg1
+		velocity.y+=gravforce*arg1 * arg2
+
+func playsfx(namesfx:String, arg2 = 0.0):
+		sounds[namesfx].play(arg2)

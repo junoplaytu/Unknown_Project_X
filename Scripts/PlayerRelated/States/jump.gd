@@ -1,14 +1,17 @@
 extends STATE
 var jumphold:float = 0.0
+var rdv
 
 func enter():
 	an.play("JUMP")
+	plr.playsfx("x_jump", 0.29)
+	plr.set_vertical_speed(rdv)
 
-func update():
-	plr.set_horizontal_speed()
-	plr.set_vertical_speed()
+func update(_d):
+	plr.set_horizontal_speed(_d)
+	rdv = _d
 	jumphold+=0.1
-	if Input.is_action_just_released("ui_accept") or jumphold>2.0:
+	if Input.is_action_just_released("ui_accept") or jumphold>1.6:
 		sh.changestate("FALL")
 		return
 	if plr.get_direction() !=0 and plr.is_on_wall() and sh.current_state==self:

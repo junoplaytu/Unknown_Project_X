@@ -5,7 +5,7 @@ func enter():
 	plr.bonusspeed = 0.0
 	an.play("IDLE")
 
-func update():
+func update(_d):
 	if Input.get_axis("ui_left", "ui_right")!=0:
 		sh.changestate("RUN")
 		return

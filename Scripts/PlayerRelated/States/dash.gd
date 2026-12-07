@@ -3,10 +3,11 @@ var dashhold :float = 0.0
 
 func enter():
 	an.play("DASH")
+	plr.playsfx("x_dash", 0.31)
 	plr.bonusspeed = 100.0
 
-func update():
-	plr.force_horizontal_speed()
+func update(_d):
+	plr.force_horizontal_speed(_d)
 	dashhold+=0.1
 	if dashhold>3.0 or Input.is_action_just_released("dash"):
 		sh.changestate("IDLE")
