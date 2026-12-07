@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://0d6vlbx0gk71"]
+
+[ext_resource type="Texture2D" uid="uid://de0hqrwd3m2df" path="res://Sprites/Projectiles/LemonBulletAllStages/x_buster_level_3_particle_trail.png" id="1_afekr"]
+[ext_resource type="Script" uid="uid://beid0mhgty1c5" path="res://Scripts/PlayerRelated/projectiles/particles.gd" id="2_y2wk3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2wk3"]
+atlas = ExtResource("1_afekr")
+region = Rect2(0, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pevni"]
+atlas = ExtResource("1_afekr")
+region = Rect2(11, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfx4s"]
+atlas = ExtResource("1_afekr")
+region = Rect2(0, 11, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mm2ps"]
+atlas = ExtResource("1_afekr")
+region = Rect2(11, 11, 11, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y21xu"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_y2wk3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pevni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfx4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mm2ps")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Particles" type="AnimatedSprite2D" unique_id=852162894]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_y21xu")
+frame = 4
+frame_progress = 1.0
+script = ExtResource("2_y2wk3")

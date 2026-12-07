@@ -1,0 +1,22 @@
+extends STATE
+var dashhold :float = 0.0
+
+func enter():
+	an.play("DASH")
+	plr.bonusspeed = 100.0
+
+func update():
+	plr.force_horizontal_speed()
+	dashhold+=0.1
+	if dashhold>3.0 or Input.is_action_just_released("dash"):
+		sh.changestate("IDLE")
+		return
+	if Input.is_action_just_pressed("ui_accept") and plr.is_on_floor():
+		sh.changestate("JUMP")
+		return
+	if !plr.is_on_floor():
+		sh.changestate("FALL")
+		return
+
+func exit():
+	dashhold=0.0

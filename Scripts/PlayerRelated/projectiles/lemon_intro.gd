@@ -1,0 +1,12 @@
+extends AnimatedSprite2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	play("default")
+	flip_h = 0 > GlobalVariables.playerGlobal.lastdirection
+	animation_finished.connect(destroy)
+
+
+func destroy():
+	queue_free()

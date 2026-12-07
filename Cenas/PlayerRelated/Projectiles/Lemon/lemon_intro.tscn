@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cxs5lfusw1phs"]
+
+[ext_resource type="Texture2D" uid="uid://23yruny5dxge" path="res://Sprites/Projectiles/LemonBulletAllStages/spr_proj_player_X_Buster_1_intro.png" id="1_ruq3r"]
+[ext_resource type="Script" uid="uid://bbn35lj3ar4a2" path="res://Scripts/PlayerRelated/projectiles/lemon_intro.gd" id="2_4cs84"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s72qs"]
+atlas = ExtResource("1_ruq3r")
+region = Rect2(0, 0, 27, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3p73"]
+atlas = ExtResource("1_ruq3r")
+region = Rect2(27, 0, 27, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvsp2"]
+atlas = ExtResource("1_ruq3r")
+region = Rect2(54, 0, 27, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfpau"]
+atlas = ExtResource("1_ruq3r")
+region = Rect2(81, 0, 27, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3xpc"]
+atlas = ExtResource("1_ruq3r")
+region = Rect2(108, 0, 27, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0my3p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s72qs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3p73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvsp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfpau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3xpc")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="LemonIntro" type="AnimatedSprite2D" unique_id=2101357899]
+texture_filter = 1
+position = Vector2(140, 139)
+sprite_frames = SubResource("SpriteFrames_0my3p")
+frame = 5
+frame_progress = 1.0
+script = ExtResource("2_4cs84")

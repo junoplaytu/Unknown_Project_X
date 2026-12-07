@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cxqn0lvss3afs"]
+
+[ext_resource type="Script" uid="uid://hmkupkt6vc5x" path="res://Scripts/PlayerRelated/megaman_x.gd" id="1_12x08"]
+[ext_resource type="Script" uid="uid://cbbtjni64r8in" path="res://Scripts/PlayerRelated/States/state_handler.gd" id="1_lw25l"]
+[ext_resource type="Script" uid="uid://df68rg0gi5onh" path="res://Scripts/PlayerRelated/States/idle.gd" id="2_dqx8s"]
+[ext_resource type="SpriteFrames" uid="uid://cb7jgsu5bw0cg" path="res://Sprites/Megaman_X/x_base.tres" id="2_tssk5"]
+[ext_resource type="Script" uid="uid://c8e7catbcpkjm" path="res://Scripts/PlayerRelated/anim.gd" id="3_xa8nj"]
+[ext_resource type="Script" uid="uid://dnaob3utf617y" path="res://Scripts/PlayerRelated/States/run.gd" id="4_27mrv"]
+[ext_resource type="SpriteFrames" uid="uid://c3jbtydsvpd8m" path="res://Sprites/Megaman_X/x_shoot.tres" id="4_p3vbw"]
+[ext_resource type="Script" uid="uid://xv5x65lg5lgs" path="res://Scripts/PlayerRelated/States/fall.gd" id="5_lg0b2"]
+[ext_resource type="Script" uid="uid://t85rs3lrvglm" path="res://Scripts/PlayerRelated/States/jump.gd" id="5_r2d37"]
+[ext_resource type="Script" uid="uid://bcuvqw873n2ms" path="res://Scripts/PlayerRelated/States/dash.gd" id="7_o0w8k"]
+[ext_resource type="Script" uid="uid://df5pyggq7ifiy" path="res://Scripts/PlayerRelated/States/wallslide.gd" id="8_vvcn3"]
+[ext_resource type="Script" uid="uid://c1ldjvm4syyb5" path="res://Scripts/PlayerRelated/States/walljump.gd" id="9_vvcn3"]
+[ext_resource type="Script" uid="uid://cqc68cmsmwxgp" path="res://Scripts/PlayerRelated/combat_handler.gd" id="11_pyoyx"]
+[ext_resource type="Script" uid="uid://ch5jityy0g00v" path="res://Scripts/PlayerRelated/States/arrival.gd" id="11_xa8nj"]
+[ext_resource type="PackedScene" uid="uid://43n0o5jbd615" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_one.tscn" id="12_eajjf"]
+[ext_resource type="PackedScene" uid="uid://cxs5lfusw1phs" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_intro.tscn" id="13_oq23p"]
+[ext_resource type="PackedScene" uid="uid://c8m525c3es7d4" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_three.tscn" id="14_3vgur"]
+[ext_resource type="PackedScene" uid="uid://cwnfapyld0jke" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_three_intro.tscn" id="15_uljwb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(20, 34)
+
+[node name="Megaman_X" type="CharacterBody2D" unique_id=692564321]
+script = ExtResource("1_12x08")
+
+[node name="col" type="CollisionShape2D" parent="." unique_id=958273687]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="StateHandler" type="Node" parent="." unique_id=856073530]
+script = ExtResource("1_lw25l")
+
+[node name="IDLE" type="Node" parent="StateHandler" unique_id=1099325546]
+script = ExtResource("2_dqx8s")
+
+[node name="RUN" type="Node" parent="StateHandler" unique_id=1350871355]
+script = ExtResource("4_27mrv")
+
+[node name="JUMP" type="Node" parent="StateHandler" unique_id=347110003]
+script = ExtResource("5_r2d37")
+
+[node name="FALL" type="Node" parent="StateHandler" unique_id=387194916]
+script = ExtResource("5_lg0b2")
+
+[node name="DASH" type="Node" parent="StateHandler" unique_id=1600346695]
+script = ExtResource("7_o0w8k")
+
+[node name="WALLSLIDE" type="Node" parent="StateHandler" unique_id=2016325550]
+script = ExtResource("8_vvcn3")
+
+[node name="WALLJUMP" type="Node" parent="StateHandler" unique_id=654117982]
+script = ExtResource("9_vvcn3")
+
+[node name="HURT" type="Node" parent="StateHandler" unique_id=1459444758]
+
+[node name="ARRIVAL" type="Node" parent="StateHandler" unique_id=670795852]
+script = ExtResource("11_xa8nj")
+
+[node name="CUTSCENE" type="Node" parent="StateHandler" unique_id=75468639]
+
+[node name="CombatHandler" type="Node2D" parent="." unique_id=527580308]
+script = ExtResource("11_pyoyx")
+bulone = ExtResource("12_eajjf")
+buloneintro = ExtResource("13_oq23p")
+bulthree = ExtResource("14_3vgur")
+bulthreeintro = ExtResource("15_uljwb")
+
+[node name="bulletpos" type="Marker2D" parent="CombatHandler" unique_id=906337272]
+position = Vector2(27, 6)
+
+[node name="bors" type="Timer" parent="CombatHandler" unique_id=105057182]
+one_shot = true
+
+[node name="AnimHandler" type="Node2D" parent="." unique_id=451999942]
+script = ExtResource("3_xa8nj")
+baseframes = ExtResource("2_tssk5")
+shootframes = ExtResource("4_p3vbw")
+
+[node name="anim" type="AnimatedSprite2D" parent="AnimHandler" unique_id=1809234448]
+texture_filter = 1
+sprite_frames = ExtResource("2_tssk5")
+animation = &"IDLE"
+
+[connection signal="timeout" from="CombatHandler/bors" to="CombatHandler" method="_on_bors_timeout"]

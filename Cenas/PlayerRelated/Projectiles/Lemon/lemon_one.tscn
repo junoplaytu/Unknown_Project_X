@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://43n0o5jbd615"]
+
+[ext_resource type="Script" uid="uid://cfkorwscqotfw" path="res://Scripts/PlayerRelated/projectiles/lemon_stage_one.gd" id="1_qeruc"]
+[ext_resource type="Texture2D" uid="uid://cf7q8nq5o3pvr" path="res://Sprites/Projectiles/LemonBulletAllStages/x_buster_level_1.png" id="2_42qgs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ch5qr"]
+atlas = ExtResource("2_42qgs")
+region = Rect2(0, 0, 16, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwrsv"]
+atlas = ExtResource("2_42qgs")
+region = Rect2(16, 0, 16, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8b2vq"]
+atlas = ExtResource("2_42qgs")
+region = Rect2(0, 8, 16, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxmwb"]
+atlas = ExtResource("2_42qgs")
+region = Rect2(16, 8, 16, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmm67"]
+atlas = ExtResource("2_42qgs")
+region = Rect2(0, 16, 16, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ch5qr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwrsv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8b2vq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxmwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmm67")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 25.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(7, 6)
+
+[node name="bul_one" type="Area2D" unique_id=1389329956]
+script = ExtResource("1_qeruc")
+
+[node name="bul" type="AnimatedSprite2D" parent="." unique_id=84229110]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_xrivr")
+frame_progress = 0.68081594
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=713600432]
+position = Vector2(3.5, 0)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
