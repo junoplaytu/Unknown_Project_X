@@ -4,9 +4,7 @@ extends STATE
 func enter():
 	var twen = create_tween().tween_property(plr, "velocity:y", 60, 0.1)
 	an.play("FALL")
-	if !sh.last_state=="JUMP":
-		an.setframe(3)
-	if !sh.last_state=="WALLJUMP":
+	if sh.last_state!="JUMP" and sh.last_state!="WALLJUMP":
 		an.setframe(3)
 
 func update(_d):

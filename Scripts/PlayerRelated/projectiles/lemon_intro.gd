@@ -6,6 +6,8 @@ func _ready() -> void:
 	play("default")
 	if GlobalVariables.playerGlobal.cstat=="WALLSLIDE":
 		flip_h = 0 > -GlobalVariables.playerGlobal.lastdirection
+	else:
+		flip_h = 0 > GlobalVariables.playerGlobal.lastdirection
 	animation_finished.connect(destroy)
 
 
