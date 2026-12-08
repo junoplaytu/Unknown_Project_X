@@ -13,6 +13,10 @@ var plr : Hero
 @export var bulthree:PackedScene
 @export var bulthreeintro:PackedScene
 
+#visualfx
+@onready var fxone:AnimatedSprite2D = $lv_one
+@onready var fxtwo:AnimatedSprite2D = $lv_two
+
 #random vars
 var holdshoot:float=0.0
 
@@ -38,6 +42,7 @@ func _process(_delta: float) -> void:
 		if !GlobalVariables.isCutscene:
 			updatebusterpos()
 			combat()
+			handlechargefx()
 
 func updatebusterpos():
 	if positions.has(plr.cstat):
@@ -55,7 +60,7 @@ func combat():
 		addchild(b)
 	if Input.is_action_pressed("shoot"):
 		holdshoot+=0.1
-	if Input.is_action_just_released("shoot") and holdshoot>5.0:
+	if Input.is_action_just_released("shoot") and holdshoot>10.0:
 		plr.isshooting=true
 		plr.playsfx("x_chargedshot")
 		timer.start(1.0)
@@ -70,6 +75,19 @@ func addchild(arg1):
 	get_tree().current_scene.add_child(arg1)
 	arg1.global_position = busterpos.global_position
 
+func handlechargefx():
+	if holdshoot > 4.0 and holdshoot < 8.0:
+		fxone.visible = true
+		fxone.play("default")
+	elif holdshoot >= 8.0:
+		fxone.visible = false
+		fxtwo.visible = true
+		fxtwo.play("default")
+	else:
+		fxone.visible = false
+		fxtwo.visible = false
+		fxone.stop()
+		fxtwo.stop()
 
 func _on_bors_timeout() -> void:
 	plr.isshooting=false

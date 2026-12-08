@@ -24,6 +24,11 @@ GlobalVariables="*uid://dheuw3g2k3wxo"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+ground_or_walls=""
+enemy=""
+
 [input]
 
 dash={

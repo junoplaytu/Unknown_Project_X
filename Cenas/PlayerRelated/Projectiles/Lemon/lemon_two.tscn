@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://do72415cqks8"]
+
+[ext_resource type="Texture2D" uid="uid://xxc5ltijg682" path="res://Sprites/Projectiles/LemonBulletAllStages/medium_shot.png" id="1_kx11h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_805bd"]
+atlas = ExtResource("1_kx11h")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcrbe"]
+atlas = ExtResource("1_kx11h")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_juhrt"]
+atlas = ExtResource("1_kx11h")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17elb"]
+atlas = ExtResource("1_kx11h")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_805bd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcrbe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_juhrt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17elb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+
+[node name="lemon_two" type="Area2D" unique_id=723666740]
+
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=1895319077]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_xrivr")
+frame_progress = 0.84907645
+
+[node name="bam" type="CollisionShape2D" parent="." unique_id=1308196631]
+shape = SubResource("RectangleShape2D_xrivr")

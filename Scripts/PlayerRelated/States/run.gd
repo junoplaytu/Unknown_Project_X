@@ -14,3 +14,6 @@ func update(_d):
 	if !plr.is_on_floor():
 		sh.changestate("FALL")
 		return
+	if plr.is_on_floor()and Input.is_action_just_pressed("dash"):
+		sh.changestate("DASH")
+		return

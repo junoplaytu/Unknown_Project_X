@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b8egb2yn3ybqo"]
+
+[ext_resource type="Texture2D" uid="uid://5miwej8cve0y" path="res://Sprites/Effects/lemon_hit.png" id="1_sk8ak"]
+[ext_resource type="Script" uid="uid://djwyq10cppyke" path="res://Scripts/PlayerRelated/effects/lemon_one_contact.gd" id="2_r5c6j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5c6j"]
+atlas = ExtResource("1_sk8ak")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbplk"]
+atlas = ExtResource("1_sk8ak")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8xhi"]
+atlas = ExtResource("1_sk8ak")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0eh58"]
+atlas = ExtResource("1_sk8ak")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lki0a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5c6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sbplk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8xhi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0eh58")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="LemonOneContact" type="AnimatedSprite2D" unique_id=794675439]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_lki0a")
+frame = 4
+frame_progress = 1.0
+script = ExtResource("2_r5c6j")

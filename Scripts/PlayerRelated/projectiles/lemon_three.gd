@@ -1,32 +1,17 @@
-extends Area2D
-@onready var anim = $AnimatedSprite2D
+extends Projectiles
+@onready var _anim = $AnimatedSprite2D
 @export var particles:PackedScene
-var dir = GlobalVariables.playerGlobal.lastdirection
 var createpar = true
-var dmg=10
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	anim.play("default")
-	if GlobalVariables.playerGlobal.cstat=="WALLSLIDE":
-		anim.flip_h = 0 > -GlobalVariables.playerGlobal.lastdirection
-		dir = -GlobalVariables.playerGlobal.lastdirection
-	else:
-		anim.flip_h = 0 > GlobalVariables.playerGlobal.lastdirection
-		dir = GlobalVariables.playerGlobal.lastdirection
+	startproj(_anim, null, 3, 10.0, GlobalVariables.playerGlobal.lastdirection, "default")
 	createpars()
-	beready()
 	await anim.animation_looped
 	anim.play("default2")
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	global_position.x += (7*dir)
-
-func beready():
-	await get_tree().create_timer(10.0).timeout
-	queue_free()
+func _process(delta: float) -> void:
+	updatepos()
 
 func createpars():
 	while createpar:
@@ -40,5 +25,5 @@ func createpars():
 func _on_body_entered(body: Node2D) -> void:
 	return
 	if body.hasdamagefunction():
-		body.damage(dmg)
+		body.damage()
 		queue_free()
