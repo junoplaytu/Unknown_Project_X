@@ -11,7 +11,7 @@ var speed
 var sfx
 var dict = {
 	1:colone,
-	2:"notdefinedyet",
+	2:colone,
 	3:colthree,
 }
 var defaultprojvars={
@@ -37,6 +37,7 @@ func startproj(arg1:AnimatedSprite2D, arg2:CollisionShape2D,arg3:int,arg4:float,
 		arg7.play()
 	timeout(arg4)
 	self.body_entered.connect(checkanddamage)
+	area_entered.connect(checkanddamage)
 
 func timeout(arg):
 	await get_tree().create_timer(arg).timeout

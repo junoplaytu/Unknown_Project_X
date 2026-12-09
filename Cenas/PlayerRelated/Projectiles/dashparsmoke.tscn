@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://va3kmjfdrdaj"]
+
+[ext_resource type="Texture2D" uid="uid://dsi4gpyjuve5u" path="res://Sprites/Effects/smoke.png" id="1_6jxyf"]
+[ext_resource type="Script" uid="uid://3sgkx0pwyk7p" path="res://Scripts/PlayerRelated/effects/dashsmokeparticle.gd" id="2_u3sux"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0adf"]
+atlas = ExtResource("1_6jxyf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hqgx"]
+atlas = ExtResource("1_6jxyf")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5raad"]
+atlas = ExtResource("1_6jxyf")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sp44w"]
+atlas = ExtResource("1_6jxyf")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dsx1"]
+atlas = ExtResource("1_6jxyf")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osmaa"]
+atlas = ExtResource("1_6jxyf")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krsc4"]
+atlas = ExtResource("1_6jxyf")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7q43l"]
+atlas = ExtResource("1_6jxyf")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hto3d"]
+atlas = ExtResource("1_6jxyf")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0adf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hqgx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5raad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sp44w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dsx1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osmaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krsc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7q43l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hto3d")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="dashparsmoke" type="AnimatedSprite2D" unique_id=2080616847]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_xrivr")
+frame = 8
+frame_progress = 1.0
+script = ExtResource("2_u3sux")

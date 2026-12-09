@@ -7,6 +7,3 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	updatepos()
-
-func _on_body_entered(body: Node2D) -> void:
-	checkanddamage(body)

@@ -10,6 +10,8 @@ var plr : Hero
 #bulletsandintros
 @export var bulone:PackedScene
 @export var buloneintro:PackedScene
+@export var bultwo:PackedScene
+@export var bultwointro:PackedScene
 @export var bulthree:PackedScene
 @export var bulthreeintro:PackedScene
 
@@ -60,6 +62,12 @@ func combat():
 		addchild(b)
 	if Input.is_action_pressed("shoot"):
 		holdshoot+=0.1
+	if Input.is_action_just_released("shoot") and holdshoot>4.0 and holdshoot < 10.0:
+		plr.isshooting=true
+		plr.playsfx("x_chargedshot")
+		timer.start(1.0)
+		var a = bultwo.instantiate()
+		addchild(a)
 	if Input.is_action_just_released("shoot") and holdshoot>10.0:
 		plr.isshooting=true
 		plr.playsfx("x_chargedshot")
@@ -76,10 +84,10 @@ func addchild(arg1):
 	arg1.global_position = busterpos.global_position
 
 func handlechargefx():
-	if holdshoot > 4.0 and holdshoot < 8.0:
+	if holdshoot > 4.0 and holdshoot < 10.0:
 		fxone.visible = true
 		fxone.play("default")
-	elif holdshoot >= 8.0:
+	elif holdshoot >= 10.0:
 		fxone.visible = false
 		fxtwo.visible = true
 		fxtwo.play("default")

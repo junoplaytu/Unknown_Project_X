@@ -18,8 +18,8 @@ func createpars():
 		var a = particles.instantiate()
 		var xs = randi_range(-10, 10)
 		var ys = randi_range(-10, 10)
-		get_tree().current_scene.add_child(a)
 		a.global_position = Vector2((self.global_position.x+xs), (self.global_position.y+ys))
+		get_tree().current_scene.add_child(a)
 		await get_tree().create_timer(0.05).timeout
 
 func _on_body_entered(body: Node2D) -> void:

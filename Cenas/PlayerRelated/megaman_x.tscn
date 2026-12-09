@@ -10,19 +10,24 @@
 [ext_resource type="Script" uid="uid://xv5x65lg5lgs" path="res://Scripts/PlayerRelated/States/fall.gd" id="5_lg0b2"]
 [ext_resource type="Script" uid="uid://t85rs3lrvglm" path="res://Scripts/PlayerRelated/States/jump.gd" id="5_r2d37"]
 [ext_resource type="Script" uid="uid://bcuvqw873n2ms" path="res://Scripts/PlayerRelated/States/dash.gd" id="7_o0w8k"]
+[ext_resource type="PackedScene" uid="uid://bwtb7oyntphek" path="res://Cenas/PlayerRelated/Projectiles/dashpar.tscn" id="8_lcrhm"]
 [ext_resource type="Script" uid="uid://df5pyggq7ifiy" path="res://Scripts/PlayerRelated/States/wallslide.gd" id="8_vvcn3"]
+[ext_resource type="PackedScene" uid="uid://va3kmjfdrdaj" path="res://Cenas/PlayerRelated/Projectiles/dashparsmoke.tscn" id="9_ivmw7"]
 [ext_resource type="Script" uid="uid://c1ldjvm4syyb5" path="res://Scripts/PlayerRelated/States/walljump.gd" id="9_vvcn3"]
 [ext_resource type="Script" uid="uid://cqc68cmsmwxgp" path="res://Scripts/PlayerRelated/combat_handler.gd" id="11_pyoyx"]
 [ext_resource type="Script" uid="uid://ch5jityy0g00v" path="res://Scripts/PlayerRelated/States/arrival.gd" id="11_xa8nj"]
 [ext_resource type="PackedScene" uid="uid://43n0o5jbd615" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_one.tscn" id="12_eajjf"]
 [ext_resource type="PackedScene" uid="uid://cxs5lfusw1phs" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_intro.tscn" id="13_oq23p"]
 [ext_resource type="PackedScene" uid="uid://c8m525c3es7d4" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_three.tscn" id="14_3vgur"]
+[ext_resource type="PackedScene" uid="uid://do72415cqks8" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_two.tscn" id="14_wq64e"]
 [ext_resource type="PackedScene" uid="uid://cwnfapyld0jke" path="res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_three_intro.tscn" id="15_uljwb"]
 [ext_resource type="Texture2D" uid="uid://dlt61lny2t53l" path="res://Sprites/Effects/charge_1.png" id="16_0857o"]
 [ext_resource type="Texture2D" uid="uid://bf37gg1gvmnlm" path="res://Sprites/Effects/charge_2.png" id="17_wq64e"]
 [ext_resource type="AudioStream" uid="uid://bkv160o0y4se" path="res://Sounds/08 - MMX - X Jump.wav" id="20_0857o"]
 [ext_resource type="AudioStream" uid="uid://ck0fijyvyimgm" path="res://Sounds/02 - MMX - X Charge Shot.wav" id="21_wq64e"]
 [ext_resource type="AudioStream" uid="uid://bcp8hey5scd4g" path="res://Sounds/07 - MMX - X Dash.wav" id="22_ky3aj"]
+[ext_resource type="Script" uid="uid://do7aopf8pay2j" path="res://Scripts/PlayerRelated/particles_handler.gd" id="27_pj20t"]
+[ext_resource type="Script" uid="uid://b42yer44uqbhk" path="res://Scripts/PlayerRelated/debugmenu.gd" id="28_4r5a4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(20, 34)
@@ -291,6 +296,8 @@ script = ExtResource("5_lg0b2")
 
 [node name="DASH" type="Node" parent="StateHandler" unique_id=1600346695]
 script = ExtResource("7_o0w8k")
+dashpar = ExtResource("8_lcrhm")
+smokepar = ExtResource("9_ivmw7")
 
 [node name="WALLSLIDE" type="Node" parent="StateHandler" unique_id=2016325550]
 script = ExtResource("8_vvcn3")
@@ -309,6 +316,7 @@ script = ExtResource("11_xa8nj")
 script = ExtResource("11_pyoyx")
 bulone = ExtResource("12_eajjf")
 buloneintro = ExtResource("13_oq23p")
+bultwo = ExtResource("14_wq64e")
 bulthree = ExtResource("14_3vgur")
 bulthreeintro = ExtResource("15_uljwb")
 
@@ -344,7 +352,17 @@ shootframes = ExtResource("4_p3vbw")
 [node name="anim" type="AnimatedSprite2D" parent="AnimHandler" unique_id=1809234448]
 texture_filter = 1
 sprite_frames = ExtResource("2_tssk5")
-animation = &"IDLE"
+animation = &"DASH"
+frame = 2
+frame_progress = 1.0
+
+[node name="head" type="AnimatedSprite2D" parent="AnimHandler" unique_id=29502366]
+
+[node name="arms" type="AnimatedSprite2D" parent="AnimHandler" unique_id=28236880]
+
+[node name="legs" type="AnimatedSprite2D" parent="AnimHandler" unique_id=1034449560]
+
+[node name="torso" type="AnimatedSprite2D" parent="AnimHandler" unique_id=579764186]
 
 [node name="SFX" type="Node2D" parent="." unique_id=659806199]
 
@@ -356,5 +374,14 @@ stream = ExtResource("21_wq64e")
 
 [node name="x_dash" type="AudioStreamPlayer2D" parent="SFX" unique_id=1812142585]
 stream = ExtResource("22_ky3aj")
+
+[node name="ParticlesHandler" type="Node2D" parent="." unique_id=890599850]
+script = ExtResource("27_pj20t")
+
+[node name="emithere" type="Marker2D" parent="ParticlesHandler" unique_id=478465024]
+position = Vector2(-23, 17)
+
+[node name="DEBUGMENU" type="Node2D" parent="." unique_id=736238161]
+script = ExtResource("28_4r5a4")
 
 [connection signal="timeout" from="CombatHandler/bors" to="CombatHandler" method="_on_bors_timeout"]

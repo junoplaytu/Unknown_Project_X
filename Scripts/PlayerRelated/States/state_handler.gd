@@ -1,5 +1,8 @@
 extends Node
 class_name StateMachine
+
+var isready=true
+
 var current_state : STATE
 var last_state : StringName
 var states = {}
@@ -19,6 +22,9 @@ func start():
 	current_state.enter()
 
 func _physics_process(delta: float) -> void:
+	if !isready: 
+		print("States Handler is off")
+		return
 	if current_state != null and !GlobalVariables.isCutscene:
 		current_state.update(delta)
 	elif current_state==states["ARRIVAL"] and GlobalVariables.isCutscene:

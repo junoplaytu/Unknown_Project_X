@@ -5,7 +5,10 @@ var cstat:String
 
 @onready var sh = $StateHandler
 @onready var ch = $CombatHandler
+@onready var anh = $AnimHandler
 @onready var sfx = $SFX
+@onready var ph = $ParticlesHandler
+
 var movespeed = 110.0
 var jumpforce = -250.0
 var gravforce = 600.0
@@ -62,3 +65,8 @@ func applygrav(arg1:float, arg2):
 
 func playsfx(namesfx:String, arg2 = 0.0):
 		sounds[namesfx].play(arg2)
+
+func turnonandoffforscenes():
+	sh.isready = !sh.isready
+	ch.isready = !ch.isready
+	anh.isready = !anh.isready

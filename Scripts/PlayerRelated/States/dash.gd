@@ -1,10 +1,17 @@
 extends STATE
 var dashhold :float = 0.0
+@export var dashpar:PackedScene
+@export var smokepar:PackedScene
 
 func enter():
 	an.play("DASH")
 	plr.playsfx("x_dash", 0.31)
 	plr.bonusspeed = 100.0
+	plr.ph.createpar(dashpar)
+	while plr.bonusspeed > 0:
+		if plr.cstat == "DASH":
+			plr.ph.createpar(smokepar)
+		await get_tree().create_timer(0.05).timeout
 
 func update(_d):
 	plr.force_horizontal_speed(_d)

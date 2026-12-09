@@ -1,7 +1,7 @@
 extends Node2D
 class_name AnimHandler
 
-var isready = false
+var isready = true
 
 @export var baseframes : SpriteFrames
 @export var shootframes : SpriteFrames
@@ -17,6 +17,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	if !isready: 
+		print("Anim Handler is off")
+		return
 	if !GlobalVariables.isCutscene:
 		flip_axis()
 		change_anims()
@@ -38,16 +41,18 @@ func change_anims():
 	if get_parent().isshooting:
 		if currentframes != shootframes:
 			var tf = tar.frame
+			var tp = tar.frame_progress
 			var ca = tar.animation
 			currentframes = shootframes
 			tar.sprite_frames = shootframes
 			play(ca)
-			tar.frame = tf
+			tar.set_frame_and_progress(tf, tp)
 	elif !get_parent().isshooting:
 		if currentframes != baseframes:
 			var tf = tar.frame
+			var tp = tar.frame_progress
 			var ca = tar.animation
 			currentframes = baseframes
 			tar.sprite_frames = baseframes
 			play(ca)
-			tar.frame = tf
+			tar.set_frame_and_progress(tf, tp)

@@ -11,8 +11,10 @@ config_version=5
 [application]
 
 config/name="Megaman_X_UC"
-run/main_scene="res://Cenas/Stage/debug_stage.tscn"
+run/main_scene="uid://df0doyv4qg8ab"
+run/print_header=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [autoload]

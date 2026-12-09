@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://do72415cqks8"]
 
+[ext_resource type="Script" uid="uid://58qh6v0agoox" path="res://Scripts/PlayerRelated/projectiles/lemon_two.gd" id="1_805bd"]
 [ext_resource type="Texture2D" uid="uid://xxc5ltijg682" path="res://Sprites/Projectiles/LemonBulletAllStages/medium_shot.png" id="1_kx11h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_805bd"]
@@ -41,6 +42,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 
 [node name="lemon_two" type="Area2D" unique_id=723666740]
+script = ExtResource("1_805bd")
 
 [node name="anim" type="AnimatedSprite2D" parent="." unique_id=1895319077]
 texture_filter = 1
