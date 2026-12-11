@@ -34,7 +34,7 @@ func _physics_process(_delta: float) -> void:
 		self.global_position = newpos
 	if Input.is_action_just_pressed("ui_cancel"):
 		#get_tree().reload_current_scene()
-		isshooting = !isshooting
+		turnonandoffforscenes(false)
 	get_direction()
 	move_and_slide()
 
@@ -66,7 +66,7 @@ func applygrav(arg1:float, arg2):
 func playsfx(namesfx:String, arg2 = 0.0):
 		sounds[namesfx].play(arg2)
 
-func turnonandoffforscenes():
-	sh.isready = !sh.isready
-	ch.isready = !ch.isready
-	anh.isready = !anh.isready
+func turnonandoffforscenes(value:bool):
+	sh.isready = value
+	ch.isready = value
+	anh.isready = value

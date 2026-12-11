@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dw4yg3bsqvln" path="res://Sprites/Main_Screen/mgman.png" id="3_mtuy6"]
 [ext_resource type="Texture2D" uid="uid://i0fi1hlmb6ry" path="res://Sprites/Main_Screen/bigx.png" id="4_wy7ae"]
 [ext_resource type="Texture2D" uid="uid://427qn3eklnr1" path="res://Sprites/Main_Screen/gs.png" id="5_va2a1"]
-[ext_resource type="Texture2D" uid="uid://cl160sgtybnjm" path="res://Sprites/Megaman_X/x_sheet.png" id="6_j172j"]
-[ext_resource type="Texture2D" uid="uid://dxqm12bylprt2" path="res://Sprites/Megaman_X/x_shoot_sheet.png" id="7_gbg12"]
+[ext_resource type="Texture2D" uid="uid://cl160sgtybnjm" path="res://Sprites/Megaman_X_Old/x_sheet.png" id="6_j172j"]
+[ext_resource type="Texture2D" uid="uid://dxqm12bylprt2" path="res://Sprites/Megaman_X_Old/x_shoot_sheet.png" id="7_gbg12"]
 [ext_resource type="AudioStream" uid="uid://doq7dlosxxgya" path="res://Sounds/ost/title.mp3" id="8_w0ptl"]
 [ext_resource type="AudioStream" uid="uid://ck0fijyvyimgm" path="res://Sounds/02 - MMX - X Charge Shot.wav" id="9_mtuy6"]
 

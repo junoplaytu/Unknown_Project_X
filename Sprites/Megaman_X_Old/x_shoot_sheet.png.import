@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxqm12bylprt2"
-path="res://.godot/imported/x_shoot_sheet.png-0f2c9062ce1d76d7be709f9d2843e348.ctex"
+path="res://.godot/imported/x_shoot_sheet.png-0947aed581e886e19b46b165a9c0245d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Megaman_X/x_shoot_sheet.png"
-dest_files=["res://.godot/imported/x_shoot_sheet.png-0f2c9062ce1d76d7be709f9d2843e348.ctex"]
+source_file="res://Sprites/Megaman_X_Old/x_shoot_sheet.png"
+dest_files=["res://.godot/imported/x_shoot_sheet.png-0947aed581e886e19b46b165a9c0245d.ctex"]
 
 [params]
 

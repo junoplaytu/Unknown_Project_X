@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dy3dkigme54kw"
-path="res://.godot/imported/x_buster_level_3.png-575fac24b12675abf6c0af275cdbed26.ctex"
+uid="uid://cl160sgtybnjm"
+path="res://.godot/imported/x_sheet.png-10dfa075f565be7f037447824725479c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Projectiles/LemonBulletAllStages/x_buster_level_3.png"
-dest_files=["res://.godot/imported/x_buster_level_3.png-575fac24b12675abf6c0af275cdbed26.ctex"]
+source_file="res://Sprites/Megaman_X_Old/x_sheet.png"
+dest_files=["res://.godot/imported/x_sheet.png-10dfa075f565be7f037447824725479c.ctex"]
 
 [params]
 

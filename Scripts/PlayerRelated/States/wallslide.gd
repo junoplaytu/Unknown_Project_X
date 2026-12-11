@@ -20,7 +20,7 @@ func update(_d):
 	if plr.get_direction()==0:
 		sh.changestate("FALL")
 		return
-	if plr.is_on_wall() and Input.is_action_just_pressed("ui_accept"):
+	if plr.is_on_wall() and Ctrl.jump:
 		sh.changestate("WALLJUMP")
 		return
 

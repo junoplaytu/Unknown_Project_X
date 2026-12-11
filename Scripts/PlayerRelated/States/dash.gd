@@ -8,18 +8,16 @@ func enter():
 	plr.playsfx("x_dash", 0.31)
 	plr.bonusspeed = 100.0
 	plr.ph.createpar(dashpar)
-	while plr.bonusspeed > 0:
-		if plr.cstat == "DASH":
-			plr.ph.createpar(smokepar)
-		await get_tree().create_timer(0.05).timeout
 
 func update(_d):
 	plr.force_horizontal_speed(_d)
 	dashhold+=0.1
-	if dashhold>3.0 or Input.is_action_just_released("dash"):
+	if dashhold>0.1:
+		plr.ph.createpar(smokepar)
+	if dashhold>3.0 or Ctrl.rdash:
 		sh.changestate("IDLE")
 		return
-	if Input.is_action_just_pressed("ui_accept") and plr.is_on_floor():
+	if Ctrl.jump and plr.is_on_floor():
 		sh.changestate("JUMP")
 		return
 	if !plr.is_on_floor():

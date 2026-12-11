@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8m525c3es7d4"]
 
 [ext_resource type="Script" uid="uid://d1xhycevu42we" path="res://Scripts/PlayerRelated/projectiles/lemon_three.gd" id="1_exl8e"]
-[ext_resource type="Texture2D" uid="uid://dy3dkigme54kw" path="res://Sprites/Projectiles/LemonBulletAllStages/x_buster_level_3.png" id="2_0y4nu"]
+[ext_resource type="Texture2D" uid="uid://cvms5ffibhcjh" path="res://Sprites/Projectiles/LemonBulletAllStages/x_buster_level_3_fix.png" id="2_0y4nu"]
 [ext_resource type="PackedScene" uid="uid://0d6vlbx0gk71" path="res://Cenas/PlayerRelated/Projectiles/Lemon/particles.tscn" id="2_f38p3"]
 [ext_resource type="Texture2D" uid="uid://cvms5ffibhcjh" path="res://Sprites/Projectiles/LemonBulletAllStages/x_buster_level_3_fix.png" id="4_f38p3"]
 

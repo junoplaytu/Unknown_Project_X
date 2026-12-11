@@ -4,6 +4,7 @@ var fakebullet = preload("res://Cenas/PlayerRelated/Projectiles/Lemon/lemon_thre
 var nextscene = preload("res://Cenas/Stage/debug_stage.tscn")
 var lastdirection = 2
 var cstat = "notwallslide"
+var selected = false
 @onready var xf = $fakex
 @onready var xfsfx = $fakexshoot
 @onready var theme = $themesong
@@ -16,7 +17,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("ui_accept"):
+	if Ctrl.enter and !selected:
+		selected=true
 		theme.stop()
 		xf.play("shootandreturn")
 		xfsfx.play(0.15)
